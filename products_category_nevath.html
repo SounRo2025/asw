@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Product Categories | Nova Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #191b2d;
+      --muted: #858ba0;
+      --line: #eceef4;
+      --purple: #6858e8;
+      --purple-dark: #5143ce;
+      --page: #f7f8fc;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); font-family: "DM Sans", sans-serif; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .topbar {
+      height: 74px; display: flex; align-items: center; justify-content: space-between;
+      gap: 22px; padding: 0 max(5vw, 22px); background: rgba(255,255,255,.92);
+      border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5;
+      backdrop-filter: blur(16px);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 800 20px "Manrope",sans-serif; letter-spacing: -.7px; white-space: nowrap; }
+    .logo-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; color: #fff; background: linear-gradient(135deg,#9385ff,#6252e5); }
+    .nav { display: flex; align-items: center; gap: 27px; }
+    .nav a { color: #73798c; text-decoration: none; font-size: 13px; font-weight: 600; }
+    .nav a.active, .nav a:hover { color: var(--purple); }
+    .cart-btn { display: flex; align-items: center; gap: 9px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 11px; background: white; color: var(--ink); font-size: 12px; font-weight: 700; }
+    .cart-count { min-width: 19px; height: 19px; display: grid; place-items: center; padding: 0 5px; border-radius: 20px; color: white; background: var(--purple); font-size: 10px; }
+    .hero {
+      padding: 62px max(5vw,22px) 58px;
+      background: radial-gradient(circle at 82% 20%,rgba(153,140,255,.2),transparent 27%),
+                  linear-gradient(115deg,#eeedff,#f8f8fd 62%);
+    }
+    .hero-inner { max-width: 1240px; margin: auto; }
+    .eyebrow { color: var(--purple); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    h1 { margin: 13px 0 12px; font: 800 clamp(34px,4.5vw,48px) "Manrope",sans-serif; letter-spacing: -1.9px; }
+    .hero p { max-width: 560px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .main { max-width: 1240px; margin: auto; padding: 38px max(5vw,22px) 70px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+    h2 { margin: 0 0 6px; font: 800 23px "Manrope",sans-serif; letter-spacing: -.7px; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+    .search-wrap { position: relative; width: min(280px,100%); }
+    .search-wrap input { width: 100%; height: 43px; padding: 0 14px 0 39px; border: 1px solid var(--line); border-radius: 11px; outline: none; background: white; font-size: 12px; }
+    .search-wrap input:focus { border-color: #a79df4; box-shadow: 0 0 0 3px rgba(104,88,232,.1); }
+    .search-icon { position: absolute; top: 50%; left: 14px; transform: translateY(-50%); color: #9298aa; font-size: 15px; }
+    .category-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 19px; }
+    .category-card {
+      position: relative; min-height: 260px; display: flex; align-items: end; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 17px; background: #e9eaf2;
+      text-decoration: none; isolation: isolate; transition: transform .22s,box-shadow .22s;
+    }
+    .category-card:hover { transform: translateY(-5px); box-shadow: 0 17px 38px rgba(30,34,65,.13); }
+    .category-card img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+    .category-card:hover img { transform: scale(1.06); }
+    .category-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg,transparent 23%,rgba(12,14,27,.78) 100%); }
+    .category-content { width: 100%; padding: 23px; color: white; }
+    .category-content h3 { margin: 0 0 6px; font: 800 21px "Manrope",sans-serif; letter-spacing: -.5px; }
+    .category-content p { margin: 0; color: rgba(255,255,255,.78); font-size: 11px; }
+    .category-arrow { position: absolute; right: 20px; bottom: 22px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; color: white; font-size: 17px; transition: background .2s; }
+    .category-card:hover .category-arrow { background: var(--purple); border-color: var(--purple); }
+    .empty { grid-column: 1/-1; padding: 55px 15px; border: 1px dashed #d9dce8; border-radius: 14px; color: var(--muted); text-align: center; font-size: 13px; }
+    .bottom-banner { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 36px; padding: 27px 30px; border-radius: 16px; background: #201e3d; color: white; }
+    .bottom-banner h3 { margin: 0 0 6px; font: 700 18px "Manrope",sans-serif; }
+    .bottom-banner p { margin: 0; color: #b8b5d2; font-size: 12px; }
+    .banner-btn { flex: 0 0 auto; padding: 11px 16px; border: 0; border-radius: 9px; color: white; background: var(--purple); font-size: 11px; font-weight: 700; }
+    .banner-btn:hover { background: #8173f2; }
+    footer { padding: 25px 20px; border-top: 1px solid var(--line); color: #9a9fb0; text-align: center; font-size: 11px; }
+    .toast { position: fixed; right: 22px; bottom: 22px; z-index: 10; padding: 13px 17px; border-radius: 11px; color: white; background: #22263c; box-shadow: 0 12px 35px rgba(0,0,0,.2); font-size: 12px; opacity: 0; transform: translateY(12px); pointer-events: none; transition: .25s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    @media(max-width:850px) { .category-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .nav { gap: 15px; } }
+    @media(max-width:600px) {
+      .topbar { height: 65px; padding: 0 16px; }
+      .nav { display: none; }
+      .hero { padding: 43px 20px; }
+      .main { padding: 28px 17px 48px; }
+      .section-heading { align-items: stretch; flex-direction: column; }
+      .search-wrap { width: 100%; }
+      .category-grid { gap: 12px; }
+      .category-card { min-height: 205px; border-radius: 13px; }
+      .category-content { padding: 15px; }
+      .category-content h3 { font-size: 16px; }
+      .category-content p { font-size: 10px; }
+      .category-arrow { right: 12px; bottom: 13px; width: 29px; height: 29px; }
+      .bottom-banner { align-items: flex-start; flex-direction: column; padding: 23px; }
+    }
+    @media(max-width:380px) { .category-grid { grid-template-columns: 1fr; } .category-card { min-height: 230px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#"><span class="logo-mark">✦</span> nova.store</a>
+    <nav class="nav">
+      <a href="products.html">Products</a>
+      <a href="#" class="active">Categories</a>
+      <a href="#">New arrivals</a>
+      <a href="#">About</a>
+    </nav>
+    <button class="cart-btn" type="button" id="cartButton">
+      <span>Bag</span><span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Explore Nova Store</div>
+      <h1>Shop by category.</h1>
+      <p>Discover thoughtfully selected products across our collections. Find what you need, all in one place.</p>
+    </div>
+  </section>
+
+  <main class="main">
+    <div class="section-heading">
+      <div>
+        <h2>Explore categories</h2>
+        <p>Choose a category to discover products you’ll love.</p>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="categorySearch" type="search" placeholder="Search categories..." aria-label="Search categories">
+      </div>
+    </div>
+
+    <section class="category-grid" id="categoryGrid">
+      <a class="category-card" href="products.html?category=Electronics" data-name="electronics">
+        <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1000&q=85" alt="Electronics collection">
+        <div class="category-content"><h3>Electronics</h3><p>Devices and everyday technology</p></div>
+        <span class="category-arrow">↗</span>
+      </a>
+
+      <a class="category-card" href="products.html?category=Fashion" data-name="fashion">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85" alt="Fashion collection">
+        <div class="category-content"><h3>Fashion</h3><p>Everyday style and essentials</p></div>
+        <span class="category-arrow">↗</span>
+      </a>
+
+      <a class="category-card" href="products.html?category=Accessories" data-name="accessories">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85" alt="Accessories collection">
+        <div class="category-content"><h3>Accessories</h3><p>Finishing touches for your look</p></div>
+        <span class="category-arrow">↗</span>
+      </a>
+
+      <a class="category-card" href="products.html?category=Home" data-name="home living">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="Home and living collection">
+        <div class="category-content"><h3>Home &amp; Living</h3><p>Make your space feel like home</p></div>
+        <span class="category-arrow">↗</span>
+      </a>
+
+      <a class="category-card" href="products.html?category=Beauty" data-name="beauty care">
+        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1000&q=85" alt="Beauty and care collection">
+        <div class="category-content"><h3>Beauty &amp; Care</h3><p>Simple care for every day</p></div>
+        <span class="category-arrow">↗</span>
+      </a>
+
+      <a class="category-card" href="products.html?category=Sports" data-name="sports outdoors">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=85" alt="Sports and outdoors collection">
+        <div class="category-content"><h3>Sports &amp; Outdoors</h3><p>Gear up and get moving</p></div>
+        <span class="category-arrow">↗</span>
+      </a>
+    </section>
+
+    <section class="bottom-banner">
+      <div>
+        <h3>Not sure what you're looking for?</h3>
+        <p>Browse all products and explore the complete Nova Store collection.</p>
+      </div>
+      <button class="banner-btn" type="button" onclick="window.location.href='products.html'">View all products →</button>
+    </section>
+  </main>
+
+  <footer>© 2026 Nova Store. All rights reserved.</footer>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const searchInput = document.getElementById("categorySearch");
+    const categoryCards = [...document.querySelectorAll(".category-card")];
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      categoryCards.forEach(card => {
+        const matches = card.dataset.name.includes(query);
+        card.style.display = matches ? "flex" : "none";
+        if (matches) visibleCount++;
+      });
+
+      const grid = document.getElementById("categoryGrid");
+      let empty = document.getElementById("emptyMessage");
+
+      if (visibleCount === 0 && !empty) {
+        empty = document.createElement("div");
+        empty.id = "emptyMessage";
+        empty.className = "empty";
+        empty.textContent = "No categories found. Try another search.";
+        grid.appendChild(empty);
+      } else if (visibleCount > 0 && empty) {
+        empty.remove();
+      }
+    });
+
+    document.getElementById("cartButton").addEventListener("click", () => {
+      const toast = document.getElementById("toast");
+      toast.textContent = "Your shopping bag is currently empty.";
+      toast.classList.add("show");
+      window.clearTimeout(window.toastTimer);
+      window.toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2200);
+    });
+  </script>
+</body>
+</html>
