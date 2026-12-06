@@ -96,12 +96,12 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="logo" href="#"><span class="logo-mark">✦</span> nova.store</a>
+    <a class="logo" href="index.html"><span class="logo-mark">✦</span> nova.store</a>
     <nav class="nav">
-      <a href="products.html">Products</a>
-      <a href="#" class="active">Categories</a>
-      <a href="#">New arrivals</a>
-      <a href="#">About</a>
+      <a href="products_nevath.html">Products</a>
+      <a href="products_category_nevath.html" class="active">Categories</a>
+      <a href="products_nevath.html">New arrivals</a>
+      <a href="about.html">About</a>
     </nav>
     <button class="cart-btn" type="button" id="cartButton">
       <span>Bag</span><span class="cart-count" id="cartCount">0</span>
@@ -129,37 +129,37 @@
     </div>
 
     <section class="category-grid" id="categoryGrid">
-      <a class="category-card" href="products.html?category=Electronics" data-name="electronics">
+      <a class="category-card" href="products_nevath.html?category=Electronics" data-name="electronics">
         <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1000&q=85" alt="Electronics collection">
         <div class="category-content"><h3>Electronics</h3><p>Devices and everyday technology</p></div>
         <span class="category-arrow">↗</span>
       </a>
 
-      <a class="category-card" href="products.html?category=Fashion" data-name="fashion">
+      <a class="category-card" href="products_nevath.html?category=Fashion" data-name="fashion">
         <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85" alt="Fashion collection">
         <div class="category-content"><h3>Fashion</h3><p>Everyday style and essentials</p></div>
         <span class="category-arrow">↗</span>
       </a>
 
-      <a class="category-card" href="products.html?category=Accessories" data-name="accessories">
+      <a class="category-card" href="products_nevath.html?category=Accessories" data-name="accessories">
         <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85" alt="Accessories collection">
         <div class="category-content"><h3>Accessories</h3><p>Finishing touches for your look</p></div>
         <span class="category-arrow">↗</span>
       </a>
 
-      <a class="category-card" href="products.html?category=Home" data-name="home living">
+      <a class="category-card" href="products_nevath.html?category=Home" data-name="home living">
         <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="Home and living collection">
         <div class="category-content"><h3>Home &amp; Living</h3><p>Make your space feel like home</p></div>
         <span class="category-arrow">↗</span>
       </a>
 
-      <a class="category-card" href="products.html?category=Beauty" data-name="beauty care">
+      <a class="category-card" href="products_nevath.html?category=Beauty" data-name="beauty care">
         <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1000&q=85" alt="Beauty and care collection">
         <div class="category-content"><h3>Beauty &amp; Care</h3><p>Simple care for every day</p></div>
         <span class="category-arrow">↗</span>
       </a>
 
-      <a class="category-card" href="products.html?category=Sports" data-name="sports outdoors">
+      <a class="category-card" href="products_nevath.html?category=Sports" data-name="sports outdoors">
         <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=85" alt="Sports and outdoors collection">
         <div class="category-content"><h3>Sports &amp; Outdoors</h3><p>Gear up and get moving</p></div>
         <span class="category-arrow">↗</span>
@@ -171,14 +171,17 @@
         <h3>Not sure what you're looking for?</h3>
         <p>Browse all products and explore the complete Nova Store collection.</p>
       </div>
-      <button class="banner-btn" type="button" onclick="window.location.href='products.html'">View all products →</button>
+      <button class="banner-btn" type="button" onclick="window.location.href='products_nevath.html'">View all products →</button>
     </section>
   </main>
 
   <footer>© 2026 Nova Store. All rights reserved.</footer>
   <div class="toast" id="toast" role="status"></div>
-
+  <script src="app.js"></script>
   <script>
+    const savedCartCount = Number(localStorage.getItem("novaStoreCartCount") || 0);
+    document.getElementById("cartCount").textContent = savedCartCount;
+
     const searchInput = document.getElementById("categorySearch");
     const categoryCards = [...document.querySelectorAll(".category-card")];
 
@@ -208,7 +211,7 @@
 
     document.getElementById("cartButton").addEventListener("click", () => {
       const toast = document.getElementById("toast");
-      toast.textContent = "Your shopping bag is currently empty.";
+      toast.textContent = `Your bag has ${savedCartCount} item${savedCartCount === 1 ? "" : "s"}`;
       toast.classList.add("show");
       window.clearTimeout(window.toastTimer);
       window.toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2200);

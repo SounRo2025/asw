@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Nova Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .contact-main { width:min(1120px,90%); min-height:calc(100vh - 196px); margin:auto; display:grid; grid-template-columns:.85fr 1.15fr; gap:70px; align-items:center; padding:60px 0; }
+    .contact-main h1 { margin:0; font:800 clamp(42px,6vw,66px)/1 "Manrope",sans-serif; letter-spacing:-3px; }
+    .contact-main h1 em { color:var(--purple); font-style:normal; }
+    .contact-copy { color:var(--muted); max-width:420px; line-height:1.8; font-size:14px; }
+    .contact-form { display:grid; gap:16px; padding:34px; border:1px solid var(--line); border-radius:18px; background:#fff; box-shadow:0 18px 50px rgba(38,42,76,.07); }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .contact-form label { display:grid; gap:8px; color:#62677a; font-size:12px; font-weight:700; }
+    .contact-form input,.contact-form textarea { width:100%; border:1px solid var(--line); border-radius:9px; outline:none; background:#fafbfe; font:inherit; font-size:13px; }
+    .contact-form input { height:46px; padding:0 13px; }
+    .contact-form textarea { min-height:130px; resize:vertical; padding:13px; }
+    .contact-form input:focus,.contact-form textarea:focus { border-color:#a79df4; box-shadow:0 0 0 3px rgba(104,88,232,.1); }
+    .contact-submit { height:48px; border:0; border-radius:9px; color:#fff; background:var(--purple); font:700 12px "DM Sans",sans-serif; cursor:pointer; }
+    .contact-status { min-height:18px; margin:0; color:#5143ce; text-align:center; font-size:12px; }
+    @media(max-width:700px){.contact-main{grid-template-columns:1fr;gap:30px;padding:45px 0}.form-row{grid-template-columns:1fr}.contact-form{padding:22px}.contact-main h1{font-size:46px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html"><span class="logo-mark">✦</span> nova.store</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="products_nevath.html">Products</a>
+      <a href="products_category_nevath.html">Categories</a>
+      <a href="about.html">About</a>
+      <a href="contect.html">Contact</a>
+    </nav>
+    <a class="cart-btn" href="products_nevath.html"><span>Bag</span><span class="cart-count" data-cart-count>0</span></a>
+  </header>
+
+  <main class="contact-main">
+    <section>
+      <p class="eyebrow">Get in touch</p>
+      <h1>We'd love to<br><em>hear from you.</em></h1>
+      <p class="contact-copy">Questions about an order, product, or delivery? Send us a message and our team will get back to you.</p>
+    </section>
+    <form class="contact-form" id="contactForm">
+      <div class="form-row">
+        <label>Name<input type="text" name="name" required placeholder="Your name"></label>
+        <label>Email<input type="email" name="email" required placeholder="you@example.com"></label>
+      </div>
+      <label>Subject<input type="text" name="subject" required placeholder="How can we help?"></label>
+      <label>Message<textarea name="message" required placeholder="Write your message"></textarea></label>
+      <button class="contact-submit" type="submit">Send message</button>
+      <p class="contact-status" id="contactStatus" role="status"></p>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <a class="logo" href="index.html"><span class="logo-mark">✦</span> nova.store</a>
+    <p>Thoughtful products for modern everyday life.</p>
+    <div><a href="about.html">About</a><a href="products_nevath.html">Shop</a></div>
+  </footer>
+  <script src="app.js"></script>
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      document.getElementById("contactStatus").textContent = "Thank you! Your message has been received.";
+      event.currentTarget.reset();
+    });
+  </script>
+</body>
+</html>

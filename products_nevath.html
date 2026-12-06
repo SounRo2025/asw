@@ -104,12 +104,12 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="logo" href="#"><span class="logo-mark">✦</span> nova.store</a>
+    <a class="logo" href="index.html"><span class="logo-mark">✦</span> nova.store</a>
     <nav class="nav">
-      <a href="#" class="active">Products</a>
-      <a href="#">New arrivals</a>
-      <a href="#">Collections</a>
-      <a href="#">About</a>
+      <a href="products_nevath.html" class="active">Products</a>
+      <a href="products_category_nevath.html">Categories</a>
+      <a href="products_nevath.html">New arrivals</a>
+      <a href="about.html">About</a>
     </nav>
     <div class="top-actions">
       <button class="cart-btn" type="button" aria-label="Shopping cart">
@@ -128,7 +128,7 @@
 
   <main class="main">
     <div class="toolbar">
-      <div class="result-count" id="resultCount">Showing 6 products</div>
+      <div class="result-count" id="resultCount">Showing 9 products</div>
       <div class="toolbar-right">
         <input class="search" id="searchInput" type="search" placeholder="Search products..." aria-label="Search products">
         <select id="sortSelect" aria-label="Sort products">
@@ -144,10 +144,13 @@
       <aside class="sidebar">
         <h3 class="side-title">Categories</h3>
         <div class="category-list" id="categoryList">
-          <button class="category active" data-category="All">All products <small>6</small></button>
+          <button class="category active" data-category="All">All products <small>9</small></button>
           <button class="category" data-category="Electronics">Electronics <small>2</small></button>
           <button class="category" data-category="Fashion">Fashion <small>2</small></button>
           <button class="category" data-category="Accessories">Accessories <small>2</small></button>
+          <button class="category" data-category="Home">Home &amp; Living <small>1</small></button>
+          <button class="category" data-category="Beauty">Beauty &amp; Care <small>1</small></button>
+          <button class="category" data-category="Sports">Sports &amp; Outdoors <small>1</small></button>
         </div>
         <div class="filter-divider"></div>
         <h3 class="side-title">Price range</h3>
@@ -163,6 +166,7 @@
   <footer>© 2026 Nova Store. All rights reserved.</footer>
   <div class="toast" id="toast" role="status"></div>
 
+  <script src="app.js"></script>
   <script>
     // Sample product data. Replace these items with data from your API/database.
     const products = [
@@ -171,11 +175,14 @@
       { id: 3, name: "Minimal Sneakers", category: "Fashion", price: 74, oldPrice: 95, rating: 4.9, reviews: 203, tag: "New", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" },
       { id: 4, name: "Smart Watch", category: "Electronics", price: 149, oldPrice: 179, rating: 4.6, reviews: 97, tag: "Sale", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85" },
       { id: 5, name: "Modern Sunglasses", category: "Accessories", price: 39, oldPrice: 49, rating: 4.5, reviews: 61, tag: "", image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85" },
-      { id: 6, name: "Everyday Hoodie", category: "Fashion", price: 65, oldPrice: 0, rating: 4.8, reviews: 142, tag: "Popular", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85" }
+      { id: 6, name: "Everyday Hoodie", category: "Fashion", price: 65, oldPrice: 0, rating: 4.8, reviews: 142, tag: "Popular", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85" },
+      { id: 7, name: "Sculptural Table Lamp", category: "Home", price: 79, oldPrice: 99, rating: 4.7, reviews: 55, tag: "New", image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85" },
+      { id: 8, name: "Daily Care Set", category: "Beauty", price: 48, oldPrice: 58, rating: 4.6, reviews: 73, tag: "Popular", image: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=900&q=85" },
+      { id: 9, name: "Training Bottle", category: "Sports", price: 29, oldPrice: 35, rating: 4.5, reviews: 48, tag: "", image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85" }
     ];
 
     let selectedCategory = "All";
-    let cartCount = 0;
+    let cartCount = Number(localStorage.getItem("novaStoreCartCount") || 0);
     let maxPrice = 500;
 
     const grid = document.getElementById("productsGrid");
@@ -184,6 +191,16 @@
     const priceRange = document.getElementById("priceRange");
     const resultCount = document.getElementById("resultCount");
     const toast = document.getElementById("toast");
+
+    document.getElementById("cartCount").textContent = cartCount;
+
+    const categoryParam = new URLSearchParams(window.location.search).get("category");
+    if (categoryParam) {
+      selectedCategory = ["Electronics", "Fashion", "Accessories", "Home", "Beauty", "Sports"].includes(categoryParam) ? categoryParam : "All";
+      document.querySelectorAll(".category").forEach(item => {
+        item.classList.toggle("active", item.dataset.category === selectedCategory);
+      });
+    }
 
     function renderProducts() {
       const search = searchInput.value.trim().toLowerCase();
@@ -232,6 +249,7 @@
 
     function addToCart(name) {
       cartCount++;
+      localStorage.setItem("novaStoreCartCount", String(cartCount));
       document.getElementById("cartCount").textContent = cartCount;
       showToast(`${name} added to your bag`);
     }
