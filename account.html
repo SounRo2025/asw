@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account | SourceMart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .account-main { width:min(1120px,90%); min-height:calc(100vh - 196px); margin:auto; display:grid; grid-template-columns:220px 1fr; gap:28px; padding:50px 0 70px }
+    .account-menu,.account-panel { border:1px solid var(--line); border-radius:16px; background:#fff }
+    .account-menu { align-self:start; padding:12px }
+    .account-menu button { width:100%; height:44px; border:0; border-radius:9px; background:transparent; color:var(--muted); text-align:left; padding:0 12px; font:700 12px "DM Sans",sans-serif; cursor:pointer }
+    .account-menu button.active { background:#f1efff; color:var(--purple) }
+    .account-panel { min-height:390px; padding:28px }
+    .account-panel h1 { margin:0 0 8px; font:800 32px "Manrope",sans-serif; letter-spacing:-1.2px }
+    .account-panel p { color:var(--muted); font-size:13px }
+    .account-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:24px }
+    .account-card { padding:18px; border:1px solid var(--line); border-radius:12px }
+    .account-card span { color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.8px }
+    .account-card strong { display:block; margin-top:8px; font-size:14px }
+    .account-actions { display:flex; gap:10px; margin-top:24px }
+    .account-actions a,.account-actions button { min-height:42px; display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:9px; background:#fff; color:var(--ink); padding:0 14px; font:700 11px "DM Sans",sans-serif; cursor:pointer }
+    .account-actions .danger { color:#b84d61 }
+    @media(max-width:700px) { .account-main { grid-template-columns:1fr } .account-menu { display:flex; overflow-x:auto } .account-menu button { width:auto; flex:0 0 auto } .account-grid { grid-template-columns:1fr } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html"><span class="market-logo-icon">S</span> SourceMart</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="products_nevath.html">Products</a>
+      <a href="products_category_nevath.html">Categories</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="cart-btn" type="button"><span>Bag</span><span class="cart-count" data-cart-count>0</span></button>
+  </header>
+  <main class="account-main">
+    <aside class="account-menu" aria-label="Account sections">
+      <button class="active" type="button" data-account-section="overview">Overview</button>
+      <button type="button" data-account-section="orders">Orders</button>
+      <button type="button" data-account-section="wishlist">Wishlist</button>
+    </aside>
+    <section class="account-panel" id="accountPanel"></section>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    const panel = document.getElementById("accountPanel");
+    const session = localStorage.getItem("novaStoreSession");
+    const lastOrder = JSON.parse(localStorage.getItem("novaStoreLastOrder") || "null");
+
+    function render(section) {
+      document.querySelectorAll("[data-account-section]").forEach(button => button.classList.toggle("active", button.dataset.accountSection === section));
+      if (!session) {
+        panel.innerHTML = `<h1>Sign in required</h1><p>Sign in to view your account, orders, and saved wishlist.</p><div class="account-actions"><a href="login_page_nevath.html">Sign in</a></div>`;
+        return;
+      }
+      if (section === "orders") {
+        panel.innerHTML = lastOrder
+          ? `<h1>Recent order</h1><p>Placed ${new Date(lastOrder.createdAt).toLocaleString()}</p><div class="account-grid"><div class="account-card"><span>Status</span><strong>Confirmed</strong></div><div class="account-card"><span>Total</span><strong>$${lastOrder.subtotal.toFixed(2)}</strong></div></div>`
+          : `<h1>Orders</h1><p>You have not placed an order yet.</p><div class="account-actions"><a href="products_nevath.html">Start shopping</a></div>`;
+        return;
+      }
+      if (section === "wishlist") {
+        panel.innerHTML = `<h1>Wishlist</h1><p>View every product you have saved.</p><div class="account-actions"><a href="wishlist.html">Open wishlist</a></div>`;
+        return;
+      }
+      panel.innerHTML = `<h1>Welcome back</h1><p>${session}</p><div class="account-grid"><div class="account-card"><span>Email</span><strong>${session}</strong></div><div class="account-card"><span>Bag</span><strong>${novaStore ? novaStore.getCartCount() : 0} items</strong></div></div><div class="account-actions"><a href="products_nevath.html">Shop products</a><button class="danger" id="signOut" type="button">Sign out</button></div>`;
+      document.getElementById("signOut").addEventListener("click", function () {
+        localStorage.removeItem("novaStoreSession");
+        window.location.href = "index.html";
+      });
+    }
+
+    document.querySelectorAll("[data-account-section]").forEach(button => button.addEventListener("click", () => render(button.dataset.accountSection)));
+    render("overview");
+  </script>
+</body>
+</html>

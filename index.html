@@ -3,81 +3,151 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f8fc">
-  <meta name="description" content="Nova Store offers thoughtfully selected products for modern everyday living.">
-  <title>Nova Store | Curated Everyday Essentials</title>
+  <meta name="theme-color" content="#ff6a00">
+  <meta name="description" content="SourceMart is a global B2B marketplace for verified suppliers, wholesale products, and trade services.">
+  <title>SourceMart - Global Trade Marketplace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="logo" href="index.html" aria-label="Nova Store home"><span class="logo-mark">✦</span> nova.store</a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="products_nevath.html">Products</a>
-      <a href="products_category_nevath.html">Categories</a>
-      <a href="about.html">About</a>
-      <a href="contect.html">Contact</a>
+  <div class="market-topbar">
+    <div>Ship to <strong>United States / USD</strong></div>
+    <nav aria-label="Utility navigation">
+      <a href="account.html">My account</a>
+      <a href="products_nevath.html">Purchases</a>
+      <a href="contact.html">Help</a>
     </nav>
-    <a class="cart-btn" href="products_nevath.html"><span>Bag</span><span class="cart-count" data-cart-count>0</span></a>
+  </div>
+
+  <header class="market-header">
+    <a class="market-logo" href="index.html" aria-label="SourceMart home">
+      <span class="market-logo-icon">S</span>
+      <span>Source<span>Mart</span></span>
+    </a>
+    <form class="market-search" id="marketSearch">
+      <select aria-label="Search category">
+        <option>Products</option>
+        <option>Suppliers</option>
+        <option>RFQs</option>
+      </select>
+      <input type="search" id="marketSearchInput" placeholder="What are you looking for?" aria-label="Search marketplace">
+      <button type="submit" aria-label="Search">Search</button>
+    </form>
+    <div class="market-actions">
+      <a href="login_page_nevath.html"><span>♙</span><small>Sign in</small></a>
+      <a href="account.html"><span>♡</span><small>Favorites</small></a>
+      <button class="cart-btn" type="button"><span>Bag</span><span class="cart-count" data-cart-count>0</span></button>
+    </div>
   </header>
 
+  <nav class="category-bar" aria-label="Category navigation">
+    <a class="category-menu" href="products_category_nevath.html">☰ <strong>All categories</strong></a>
+    <a href="products_nevath.html?category=Electronics">Consumer electronics</a>
+    <a href="products_nevath.html?category=Fashion">Apparel &amp; fashion</a>
+    <a href="products_nevath.html?category=Home">Home &amp; garden</a>
+    <a href="products_nevath.html?category=Beauty">Beauty &amp; care</a>
+    <a href="products_nevath.html?category=Sports">Sports &amp; outdoor</a>
+  </nav>
+
   <main>
-    <section class="home-hero">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow">The everyday edit</p>
-          <h1>Good things,<br><em>thoughtfully chosen.</em></h1>
-          <p class="hero-description">Discover useful, beautiful essentials selected to make daily life feel a little better.</p>
-          <div class="hero-actions">
-            <a class="primary-button" href="products_nevath.html">Shop all products <span>→</span></a>
-            <a class="secondary-button" href="products_category_nevath.html">Explore categories</a>
-          </div>
+    <section class="market-hero">
+      <aside class="market-category-list">
+        <a href="products_nevath.html?category=Electronics"><span>▦</span> Consumer Electronics <b>›</b></a>
+        <a href="products_nevath.html?category=Fashion"><span>◫</span> Apparel &amp; Accessories <b>›</b></a>
+        <a href="products_nevath.html?category=Home"><span>⌂</span> Home &amp; Garden <b>›</b></a>
+        <a href="products_nevath.html?category=Sports"><span>◉</span> Sports &amp; Outdoor <b>›</b></a>
+        <a href="products_nevath.html?category=Beauty"><span>◇</span> Health &amp; Beauty <b>›</b></a>
+        <a href="products_nevath.html?category=Accessories"><span>▰</span> Bags &amp; Accessories <b>›</b></a>
+      </aside>
+
+      <div class="market-banner">
+        <div class="banner-copy">
+          <p>Global sourcing event</p>
+          <h1>Source smarter.<br><em>Grow faster.</em></h1>
+          <span>Discover verified suppliers and flexible trade terms.</span>
+          <a href="products_nevath.html">Explore products <b>→</b></a>
         </div>
-        <div class="hero-visual" role="img" aria-label="Modern headphones and everyday accessories">
-          <div class="hero-card">
-            <span>Editor's pick</span>
-            <strong>Wireless<br>Headphones</strong>
-            <small>$89.00</small>
-          </div>
+        <div class="banner-products" aria-label="Featured marketplace products">
+          <div class="banner-card banner-card-one"><small>Popular pick</small><strong>Smart<br>Devices</strong></div>
+          <div class="banner-card banner-card-two"><small>Trade deal</small><strong>New<br>Arrivals</strong></div>
         </div>
+      </div>
+
+      <aside class="buyer-panel">
+        <p>Welcome to SourceMart</p>
+        <div class="buyer-user">
+          <div>SM</div>
+          <span><strong>Start sourcing</strong><small>Join millions of buyers</small></span>
+        </div>
+        <a class="buyer-primary" href="login_page_nevath.html">Join for free</a>
+        <a class="buyer-secondary" href="login_page_nevath.html">Sign in</a>
+        <div class="buyer-links">
+          <a href="contact.html"><span>⌁</span><small>Submit RFQ</small></a>
+          <a href="products_category_nevath.html"><span>▦</span><small>Find suppliers</small></a>
+          <a href="checkout.html"><span>◎</span><small>Buyer protection</small></a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="deal-section">
+      <div class="deal-heading">
+        <div><p class="eyebrow">Limited-time offers</p><h2>Trending deals</h2></div>
+        <a href="products_nevath.html">View all <span>→</span></a>
+      </div>
+      <div class="deal-grid" id="dealGrid">
+        <a class="deal-card" href="products_nevath.html?category=Electronics">
+          <div class="deal-image deal-headphones"><span>Seller picks</span></div>
+          <h3>Wireless Electronics</h3>
+          <p><strong>$89.00</strong> <small>MOQ 10 pieces</small></p>
+        </a>
+        <a class="deal-card" href="products_nevath.html?category=Fashion">
+          <div class="deal-image deal-sneakers"><span>-20%</span></div>
+          <h3>Footwear &amp; Sneakers</h3>
+          <p><strong>$74.00</strong> <small>MOQ 50 pairs</small></p>
+        </a>
+        <a class="deal-card" href="products_nevath.html?category=Accessories">
+          <div class="deal-image deal-bags"><span>Hot sale</span></div>
+          <h3>Bags &amp; Accessories</h3>
+          <p><strong>$39.00</strong> <small>MOQ 20 pieces</small></p>
+        </a>
+        <a class="deal-card" href="products_nevath.html?category=Home">
+          <div class="deal-image deal-lamp"><span>New</span></div>
+          <h3>Home &amp; Living</h3>
+          <p><strong>$79.00</strong> <small>MOQ 30 pieces</small></p>
+        </a>
       </div>
     </section>
 
-    <section class="home-section" aria-labelledby="categories-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Find your favorites</p>
-          <h2 id="categories-title">Shop by category</h2>
-        </div>
-        <a class="text-link" href="products_category_nevath.html">View all categories <span>→</span></a>
+    <section class="supplier-section">
+      <div class="supplier-copy">
+        <p>TRADE ASSURANCE</p>
+        <h2>Buy with confidence</h2>
+        <span>Protected payments, verified suppliers, and support from inquiry to delivery.</span>
       </div>
-      <div class="home-category-grid">
-        <a class="home-category-card category-electronics" href="products_nevath.html?category=Electronics">
-          <span>01</span><h3>Electronics</h3><p>Modern devices</p>
-        </a>
-        <a class="home-category-card category-fashion" href="products_nevath.html?category=Fashion">
-          <span>02</span><h3>Fashion</h3><p>Daily essentials</p>
-        </a>
-        <a class="home-category-card category-accessories" href="products_nevath.html?category=Accessories">
-          <span>03</span><h3>Accessories</h3><p>The finishing touch</p>
-        </a>
+      <div class="supplier-benefits">
+        <div><span>✓</span><strong>On-time delivery</strong><small>Track every shipment</small></div>
+        <div><span>✓</span><strong>Secure payments</strong><small>Flexible payment terms</small></div>
+        <div><span>✓</span><strong>Quality control</strong><small>Inspection services</small></div>
       </div>
-    </section>
-
-    <section class="feature-strip">
-      <div><span>01</span><strong>Free delivery</strong><p>On orders over $75</p></div>
-      <div><span>02</span><strong>Easy returns</strong><p>Within 30 days</p></div>
-      <div><span>03</span><strong>Secure checkout</strong><p>Protected payments</p></div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <a class="logo" href="index.html"><span class="logo-mark">✦</span> nova.store</a>
-    <p>Thoughtful products for modern everyday life.</p>
-    <div><a href="about.html">About</a><a href="contect.html">Contact</a><a href="login_page_nevath.html">Sign in</a></div>
+  <footer class="market-footer">
+    <div>
+      <a class="market-logo footer-logo" href="index.html"><span class="market-logo-icon">S</span><span>Source<span>Mart</span></span></a>
+      <p>Global B2B sourcing made simple.</p>
+    </div>
+    <nav><a href="products_nevath.html">Products</a><a href="products_category_nevath.html">Categories</a><a href="account.html">Account</a><a href="contact.html">Contact</a></nav>
   </footer>
   <script src="app.js"></script>
+  <script>
+    document.getElementById("marketSearch").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const query = document.getElementById("marketSearchInput").value.trim();
+      window.location.href = "products_nevath.html" + (query ? "?search=" + encodeURIComponent(query) : "");
+    });
+  </script>
 </body>
 </html>

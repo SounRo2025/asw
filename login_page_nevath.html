@@ -134,7 +134,7 @@
   <main class="login-card">
     <div class="brand">
       <div class="brand-mark">✦</div>
-      <a href="index.html" style="color:inherit">Nova Store</a>
+      <a href="index.html" style="color:inherit">SourceMart</a>
     </div>
 
     <h1>Welcome back</h1>
@@ -165,13 +165,18 @@
 
     <div class="divider">OR</div>
     <p class="signup">Don't have an account? <a href="#" id="signupLink">Create account</a></p>
-    <div class="footer">© 2026 BrightSpace. All rights reserved.</div>
+    <div class="footer">© 2026 SourceMart. All rights reserved.</div>
   </main>
 
   <script>
     const password = document.getElementById('password');
     const toggle = document.getElementById('togglePassword');
     const message = document.getElementById('message');
+    const rememberedEmail = localStorage.getItem('novaStoreRememberedEmail');
+    if (rememberedEmail) {
+      document.getElementById('email').value = rememberedEmail;
+      document.querySelector('[name="remember"]').checked = true;
+    }
 
     toggle.addEventListener('click', () => {
       const showing = password.type === 'text';
@@ -179,22 +184,60 @@
       toggle.textContent = showing ? 'Show' : 'Hide';
     });
 
+    let accountMode = 'signin';
     document.getElementById('loginForm').addEventListener('submit', (event) => {
       event.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const submit = event.currentTarget.querySelector('.submit-btn');
+
       message.style.display = 'block';
-      message.textContent = 'Demo only: the form is ready, but authentication is not connected to a server yet.';
+      if (accountMode === 'signup') {
+        localStorage.setItem('novaStoreDemoAccount', email);
+        localStorage.setItem('novaStoreSession', email);
+        message.textContent = 'Account created. Redirecting you to SourceMart...';
+      } else {
+        localStorage.setItem('novaStoreSession', email);
+        message.textContent = 'Signed in successfully. Redirecting you to SourceMart...';
+      }
+
+      if (!event.currentTarget.elements.remember.checked) {
+        localStorage.removeItem('novaStoreRememberedEmail');
+      } else {
+        localStorage.setItem('novaStoreRememberedEmail', email);
+      }
+
+      submit.disabled = true;
+      window.setTimeout(() => { window.location.href = 'account.html'; }, 900);
     });
 
     document.getElementById('forgotLink').addEventListener('click', (event) => {
       event.preventDefault();
       message.style.display = 'block';
-      message.textContent = 'Password reset is not connected yet. Add your reset-password flow here.';
+      const email = document.getElementById('email').value.trim();
+      message.textContent = email
+        ? `A password reset link would be sent to ${email}.`
+        : 'Enter your email address first, then request a password reset.';
     });
 
     document.getElementById('signupLink').addEventListener('click', (event) => {
       event.preventDefault();
+      accountMode = accountMode === 'signin' ? 'signup' : 'signin';
+      const submit = document.querySelector('.submit-btn');
+      const heading = document.querySelector('h1');
+      const subtitle = document.querySelector('.subtitle');
       message.style.display = 'block';
-      message.textContent = 'Create-account page is not connected yet.';
+      if (accountMode === 'signup') {
+        heading.textContent = 'Create account';
+        subtitle.textContent = 'Join SourceMart and save your preferences.';
+        submit.textContent = 'Create account';
+        message.textContent = 'Enter your details to create a demo account.';
+      } else {
+        heading.textContent = 'Welcome back';
+        subtitle.textContent = 'Sign in to your account to continue.';
+        submit.textContent = 'Sign in';
+        message.textContent = '';
+        message.style.display = 'none';
+      }
     });
   </script>
 </body>

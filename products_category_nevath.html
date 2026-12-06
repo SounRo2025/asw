@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f8fc">
-  <title>Product Categories | Nova Store</title>
+  <title>Product Categories | SourceMart</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -96,12 +96,13 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="logo" href="index.html"><span class="logo-mark">✦</span> nova.store</a>
+    <a class="logo" href="index.html"><span class="logo-mark">S</span> SourceMart</a>
     <nav class="nav">
       <a href="products_nevath.html">Products</a>
       <a href="products_category_nevath.html" class="active">Categories</a>
       <a href="products_nevath.html">New arrivals</a>
       <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
     </nav>
     <button class="cart-btn" type="button" id="cartButton">
       <span>Bag</span><span class="cart-count" id="cartCount">0</span>
@@ -110,7 +111,7 @@
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="eyebrow">Explore Nova Store</div>
+      <div class="eyebrow">Explore SourceMart</div>
       <h1>Shop by category.</h1>
       <p>Discover thoughtfully selected products across our collections. Find what you need, all in one place.</p>
     </div>
@@ -169,17 +170,17 @@
     <section class="bottom-banner">
       <div>
         <h3>Not sure what you're looking for?</h3>
-        <p>Browse all products and explore the complete Nova Store collection.</p>
+        <p>Browse all products and explore the complete SourceMart marketplace.</p>
       </div>
       <button class="banner-btn" type="button" onclick="window.location.href='products_nevath.html'">View all products →</button>
     </section>
   </main>
 
-  <footer>© 2026 Nova Store. All rights reserved.</footer>
+  <footer>© 2026 SourceMart. All rights reserved.</footer>
   <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
   <script>
-    const savedCartCount = Number(localStorage.getItem("novaStoreCartCount") || 0);
+    const savedCartCount = window.novaStore.getCartCount();
     document.getElementById("cartCount").textContent = savedCartCount;
 
     const searchInput = document.getElementById("categorySearch");

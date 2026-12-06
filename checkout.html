@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | SourceMart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .checkout-page { width:min(1120px,90%); margin:auto; display:grid; grid-template-columns:1.25fr .75fr; gap:28px; padding:48px 0 70px }
+    .checkout-page h1 { margin:0 0 24px; font:800 38px "Manrope",sans-serif; letter-spacing:-1.5px }
+    .checkout-panel,.order-panel { border:1px solid var(--line); border-radius:16px; background:#fff }
+    .checkout-panel { padding:28px }
+    .checkout-panel h2,.order-panel h2 { margin:0 0 18px; font:800 17px "Manrope",sans-serif }
+    .checkout-form { display:grid; gap:14px }
+    .checkout-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px }
+    .checkout-form label { display:grid; gap:7px; color:#62677a; font-size:12px; font-weight:700 }
+    .checkout-form input { height:46px; border:1px solid var(--line); border-radius:9px; outline:none; padding:0 12px; font:inherit }
+    .checkout-form input:focus { border-color:#a79df4; box-shadow:0 0 0 3px rgba(104,88,232,.1) }
+    .order-panel { align-self:start; padding:24px }
+    .order-lines { display:grid; gap:13px; padding-bottom:18px; border-bottom:1px solid var(--line) }
+    .order-line { display:grid; grid-template-columns:54px 1fr auto; gap:10px; align-items:center }
+    .order-line img { width:54px; height:54px; border-radius:8px; object-fit:cover; background:#f1f2f6 }
+    .order-line strong { display:block; font-size:12px }
+    .order-line span { color:var(--muted); font-size:10px }
+    .order-totals { display:grid; gap:9px; padding:18px 0 }
+    .order-totals div { display:flex; justify-content:space-between; color:var(--muted); font-size:12px }
+    .order-totals strong { color:var(--ink); }
+    .place-order { width:100%; height:48px; border:0; border-radius:9px; color:#fff; background:var(--purple); font:700 12px "DM Sans",sans-serif; cursor:pointer }
+    .checkout-status { min-height:18px; color:#5143ce; text-align:center; font-size:12px }
+    @media(max-width:800px) { .checkout-page { grid-template-columns:1fr } }
+    @media(max-width:520px) { .checkout-grid { grid-template-columns:1fr } .checkout-panel { padding:20px } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html"><span class="market-logo-icon">S</span> SourceMart</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="products_nevath.html">Products</a>
+      <a href="products_category_nevath.html">Categories</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="cart-btn" type="button"><span>Bag</span><span class="cart-count" data-cart-count>0</span></button>
+  </header>
+  <main class="checkout-page">
+    <section class="checkout-panel">
+      <h1>Checkout</h1>
+      <form class="checkout-form" id="checkoutForm">
+        <h2>Contact and delivery</h2>
+        <div class="checkout-grid">
+          <label>First name<input name="firstName" autocomplete="given-name" required></label>
+          <label>Last name<input name="lastName" autocomplete="family-name" required></label>
+        </div>
+        <label>Email address<input type="email" name="email" autocomplete="email" required></label>
+        <label>Street address<input name="address" autocomplete="street-address" required></label>
+        <div class="checkout-grid">
+          <label>City<input name="city" autocomplete="address-level2" required></label>
+          <label>Postal code<input name="postalCode" autocomplete="postal-code" required></label>
+        </div>
+        <h2>Payment</h2>
+        <label>Card number<input name="card" inputmode="numeric" autocomplete="cc-number" pattern="[0-9 ]{12,19}" placeholder="4242 4242 4242 4242" required></label>
+        <div class="checkout-grid">
+          <label>Expiry<input name="expiry" autocomplete="cc-exp" placeholder="MM/YY" required></label>
+          <label>Security code<input name="cvc" inputmode="numeric" autocomplete="cc-csc" pattern="[0-9]{3,4}" required></label>
+        </div>
+        <button class="place-order" type="submit">Place demo order</button>
+        <p class="checkout-status" id="checkoutStatus" role="status"></p>
+      </form>
+    </section>
+    <aside class="order-panel">
+      <h2>Order summary</h2>
+      <div class="order-lines" id="orderLines"></div>
+      <div class="order-totals">
+        <div><span>Subtotal</span><strong id="orderSubtotal">$0.00</strong></div>
+        <div><span>Delivery</span><strong id="deliveryCost">Free</strong></div>
+        <div><span>Total</span><strong id="orderTotal">$0.00</strong></div>
+      </div>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    const cart = JSON.parse(localStorage.getItem("novaStoreCart") || "[]");
+    const lines = document.getElementById("orderLines");
+    const subtotal = cart.reduce((sum,item) => sum + item.price * item.quantity, 0);
+    lines.innerHTML = cart.length ? cart.map(item => `
+      <div class="order-line">
+        <img src="${item.image}" alt="">
+        <div><strong>${item.name}</strong><span>Qty ${item.quantity}</span></div>
+        <strong>$${(item.price * item.quantity).toFixed(2)}</strong>
+      </div>`).join("") : '<p class="cart-empty">Your bag is empty.</p>';
+    document.getElementById("orderSubtotal").textContent = "$" + subtotal.toFixed(2);
+    document.getElementById("orderTotal").textContent = "$" + subtotal.toFixed(2);
+    document.getElementById("checkoutForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      if (!cart.length) {
+        document.getElementById("checkoutStatus").textContent = "Add a product before placing an order.";
+        return;
+      }
+      localStorage.setItem("novaStoreLastOrder", JSON.stringify({ items:cart, subtotal, createdAt:new Date().toISOString() }));
+      localStorage.removeItem("novaStoreCart");
+      document.getElementById("checkoutStatus").textContent = "Demo order placed successfully.";
+      window.setTimeout(() => window.location.href = "index.html", 1100);
+    });
+  </script>
+</body>
+</html>

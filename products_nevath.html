@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f8fc">
-  <title>Products | Nova Store</title>
+  <title>Products | SourceMart</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -104,12 +104,13 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="logo" href="index.html"><span class="logo-mark">✦</span> nova.store</a>
+    <a class="logo" href="index.html"><span class="logo-mark">S</span> SourceMart</a>
     <nav class="nav">
       <a href="products_nevath.html" class="active">Products</a>
       <a href="products_category_nevath.html">Categories</a>
       <a href="products_nevath.html">New arrivals</a>
       <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
     </nav>
     <div class="top-actions">
       <button class="cart-btn" type="button" aria-label="Shopping cart">
@@ -163,7 +164,23 @@
     </div>
   </main>
 
-  <footer>© 2026 Nova Store. All rights reserved.</footer>
+  <footer>© 2026 SourceMart. All rights reserved.</footer>
+  <div class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="product-modal-card">
+      <button class="product-modal-close" type="button" onclick="closeProductModal()" aria-label="Close product details">×</button>
+      <img id="modalImage" src="" alt="">
+      <div class="product-modal-info">
+        <span class="product-category" id="modalCategory"></span>
+        <h2 id="modalName"></h2>
+        <div class="rating" id="modalRating"></div>
+        <p id="modalDescription">A verified wholesale product with flexible order quantities and supplier trade protection.</p>
+        <div class="product-bottom">
+          <span class="price" id="modalPrice"></span>
+          <button class="add-btn" id="modalAdd" type="button">Add to bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status"></div>
 
   <script src="app.js"></script>
@@ -182,7 +199,7 @@
     ];
 
     let selectedCategory = "All";
-    let cartCount = Number(localStorage.getItem("novaStoreCartCount") || 0);
+    let cartCount = window.novaStore.getCartCount();
     let maxPrice = 500;
 
     const grid = document.getElementById("productsGrid");
@@ -195,6 +212,10 @@
     document.getElementById("cartCount").textContent = cartCount;
 
     const categoryParam = new URLSearchParams(window.location.search).get("category");
+    const searchParam = new URLSearchParams(window.location.search).get("search");
+    if (searchParam) {
+      searchInput.value = searchParam;
+    }
     if (categoryParam) {
       selectedCategory = ["Electronics", "Fashion", "Accessories", "Home", "Beauty", "Sports"].includes(categoryParam) ? categoryParam : "All";
       document.querySelectorAll(".category").forEach(item => {
@@ -229,7 +250,8 @@
             <img src="${product.image}" alt="${product.name}" loading="lazy"
                  onerror="this.style.display='none'; this.parentElement.style.background='#e9eaf2';">
             ${product.tag ? `<span class="tag">${product.tag}</span>` : ""}
-            <button class="heart" type="button" aria-label="Add ${product.name} to favorites" onclick="toggleFavorite(this)">♡</button>
+            <button class="heart ${window.novaStore && window.novaStore.isFavorite(${product.id}) ? "liked" : ""}" type="button" aria-label="Add ${product.name} to favorites" onclick="toggleFavorite(this, ${product.id})">${window.novaStore && window.novaStore.isFavorite(${product.id}) ? "♥" : "♡"}</button>
+            <button class="quick-view" type="button" onclick="openProductModal(${product.id})">Quick view</button>
           </div>
           <div class="product-info">
             <div class="product-category">${product.category}</div>
@@ -240,25 +262,54 @@
                 <span class="price">$${product.price.toFixed(2)}</span>
                 ${product.oldPrice ? `<span class="old-price">$${product.oldPrice.toFixed(2)}</span>` : ""}
               </div>
-              <button class="add-btn" type="button" onclick="addToCart('${product.name.replace(/'/g, "\\'")}')">Add to bag</button>
+              <button class="add-btn" type="button" onclick="addToCart(products.find(product => product.id === ${product.id}))">Add to bag</button>
             </div>
           </div>
         </article>
       `).join("");
     }
 
-    function addToCart(name) {
-      cartCount++;
-      localStorage.setItem("novaStoreCartCount", String(cartCount));
+    function addToCart(product) {
+      window.novaStore.addToCart(product);
+      cartCount = window.novaStore.getCartCount();
       document.getElementById("cartCount").textContent = cartCount;
-      showToast(`${name} added to your bag`);
     }
 
-    function toggleFavorite(button) {
-      button.classList.toggle("liked");
-      button.textContent = button.classList.contains("liked") ? "♥" : "♡";
-      showToast(button.classList.contains("liked") ? "Added to favorites" : "Removed from favorites");
+    function toggleFavorite(button, id) {
+      const liked = window.novaStore.toggleFavorite(id);
+      button.classList.toggle("liked", liked);
+      button.textContent = liked ? "♥" : "♡";
+      showToast(liked ? "Added to favorites" : "Removed from favorites");
     }
+
+    function openProductModal(id) {
+      const product = products.find(item => item.id === id);
+      if (!product) return;
+      document.getElementById("modalImage").src = product.image;
+      document.getElementById("modalImage").alt = product.name;
+      document.getElementById("modalCategory").textContent = product.category;
+      document.getElementById("modalName").textContent = product.name;
+      document.getElementById("modalRating").innerHTML = `★★★★★ <span>${product.rating} (${product.reviews} reviews)</span>`;
+      document.getElementById("modalPrice").textContent = `$${product.price.toFixed(2)}`;
+      document.getElementById("modalAdd").onclick = function () { addToCart(product); };
+      const modal = document.getElementById("productModal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById("productModal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("productModal").addEventListener("click", function(event) {
+      if (event.target === event.currentTarget) closeProductModal();
+    });
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") closeProductModal();
+    });
 
     let toastTimer;
     function showToast(message) {

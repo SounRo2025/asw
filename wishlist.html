@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist | SourceMart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html"><span class="market-logo-icon">S</span> SourceMart</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="products_nevath.html">Products</a>
+      <a href="products_category_nevath.html">Categories</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="cart-btn" type="button"><span>Bag</span><span class="cart-count" data-cart-count>0</span></button>
+  </header>
+  <main class="home-section">
+    <div class="section-heading">
+      <div><p class="eyebrow">Saved for later</p><h2>Your wishlist</h2></div>
+      <a class="text-link" href="products_nevath.html">Continue shopping →</a>
+    </div>
+    <p id="wishlistMessage" class="hero-description"></p>
+  </main>
+  <footer class="site-footer">
+    <a class="logo" href="index.html"><span class="market-logo-icon">S</span> SourceMart</a>
+    <p>Thoughtful products for modern everyday life.</p>
+    <div><a href="account.html">Account</a><a href="contact.html">Contact</a></div>
+  </footer>
+  <script src="app.js"></script>
+  <script>
+    const ids = JSON.parse(localStorage.getItem("novaStoreFavorites") || "[]");
+    document.getElementById("wishlistMessage").textContent = ids.length
+      ? `${ids.length} saved product${ids.length === 1 ? "" : "s"}. Open the product page to manage favorites.`
+      : "You have no saved products yet.";
+  </script>
+</body>
+</html>
